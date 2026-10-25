@@ -76,9 +76,9 @@ exports.cleanDataset = async (dataset, regex = ".*", options = {}) => {
   const r = new RegExp(regex)
   let done = true
 
-  tables.forEach((table) => {
+  await tables.forEach(async (table) => {
     if (r.test(table.id)) {
-      table
+      await table
         .delete()
         .then(() => log.success(`${table.id} deleted.`))
         .catch((error) => {

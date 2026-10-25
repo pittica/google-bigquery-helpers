@@ -53,7 +53,7 @@ exports.table = async (dataset, name, options, keys) => {
               fks = keys.foreign
             }
 
-            for (index in fks) {
+            for (const index in fks) {
               let fk = ""
               if (Array.isArray(fks[index].key)) {
                 fk = fks[index].key.join(", ")
@@ -91,4 +91,20 @@ exports.getTables = async (id, options = {}) => {
   const [tables] = await bigquery.dataset(id).getTables()
 
   return tables
+}
+
+/**
+ * Gets a table.
+ *
+ * @param {string} dataset Dataset name.
+ * @param {string} id Table name.
+ * @param {object} options The BigQuery client options.
+ * @returns {Table} Table object.
+ */
+exports.getTable = async (dataset, id, options = {}) => {
+  const bigquery = getClient(options)
+
+  const [table] = await bigquery.dataset(dataset).table(id).get()
+
+  return table
 }

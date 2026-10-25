@@ -24,6 +24,7 @@ exports.jobDone = (jobs) => {
   jobs.forEach(({ status }) => {
     if (
       typeof status !== "undefined" &&
+      typeof status.state !== "undefined" &&
       status.state.toUpperCase() === "DONE"
     ) {
       done = true

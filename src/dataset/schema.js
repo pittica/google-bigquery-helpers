@@ -22,7 +22,7 @@ const { getTables } = require("./table")
  * @param {Array} schema An array of objects which contains schema definition.
  * @returns {string} String representation of the given schema.
  */
-exports.toString = async (schema) =>
+exports.toString = (schema) =>
   schema.map(({ name, type }) => `${name}:${type}`).join(", ")
 
 /**
@@ -35,7 +35,7 @@ exports.toString = async (schema) =>
 exports.downloadSchema = async (output, datasetId, options = {}) => {
   const tables = await getTables(datasetId, options)
 
-  tables.forEach(
+  await tables.forEach(
     async ({
       dataset,
       metadata: {

@@ -15,7 +15,7 @@
 const { getClient } = require("./bigquery/client")
 const { dataset, getDataset, cleanDataset } = require("./dataset/dataset")
 const { toString, downloadSchema } = require("./dataset/schema")
-const { table, getTables } = require("./dataset/table")
+const { table, getTables, getTable } = require("./dataset/table")
 const {
   execute: executeSqlFile,
   exists,
@@ -32,6 +32,7 @@ exports.getDataset = getDataset
 exports.cleanDataset = cleanDataset
 exports.table = table
 exports.getTables = getTables
+exports.getTable = getTable
 exports.executeSqlText = executeSqlText
 exports.executeSqlFile = executeSqlFile
 exports.executeSqlFolder = executeSqlFolder
